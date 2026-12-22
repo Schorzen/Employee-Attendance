@@ -66,7 +66,7 @@ async function main() {
       <div class="card"><div class="in">${FRONT_ART}
         <div class="hd">
           <img class="seal" src="${SEAL_BRGY}" alt="">
-          <div><div class="g rp">${esc(o.country)}</div><div class="b1">BARANGAY<br>TALISAY</div><div class="g">Santa Fe, Cebu</div></div>
+          <div><div class="g">${esc(o.country)}<br>Santa Fe, Cebu</div><div class="b1">BARANGAY<br>TALISAY</div></div>
           <img class="seal" src="${SEAL_TOWN}" alt="">
         </div>
         ${e.photo ? `<div class="photo"><img src="${e.photo}" alt=""></div>` : '<label class="photo empty"><span>ADD PHOTO</span><input type="file" accept="image/*" hidden></label>'}
