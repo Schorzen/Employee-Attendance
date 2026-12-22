@@ -1,5 +1,5 @@
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
-import { SUPABASE_URL, SUPABASE_ANON_KEY, SETTINGS } from './config.js';
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from './config.js';
 
 export const sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
   auth: { persistSession: true, autoRefreshToken: true },
@@ -15,12 +15,6 @@ export async function getRole() {
   if (error) throw error;
   return data?.role ?? 'none';
 }
-
-const tz = SETTINGS.timezone;
-export const fmtTime = (d) => new Date(d).toLocaleTimeString('en-PH', { timeZone: tz, hour: 'numeric', minute: '2-digit' });
-export const fmtDate = (d) => new Date(d).toLocaleDateString('en-PH', { timeZone: tz, weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' });
-// YYYY-MM-DD for "today" in the company timezone
-export const todayISO = () => new Date().toLocaleDateString('en-CA', { timeZone: tz });
 
 export function esc(s) {
   return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

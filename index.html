@@ -3,77 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Attendance Kiosk — Barangay Talisay</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=30" />
+  <title>Barangay Talisay — Employees</title>
+  <meta http-equiv="refresh" content="0; url=admin.html" />
 </head>
-<body class="kiosk">
-  <div id="keyBanner" class="banner hidden">Supabase key not set. Open <b>js/config.js</b> and paste your publishable key.</div>
-
-  <!-- Kiosk login (done once per device; the session is remembered) -->
-  <section id="loginView" class="login hidden">
-    <img src="img/barangay-talisay-seal.png" alt="" class="login-seal" />
-    <h1>Attendance Kiosk</h1>
-    <p>Sign in with the kiosk account to start this device.</p>
-    <form id="loginForm">
-      <label for="email">Email</label><input id="email" type="email" required autocomplete="username" />
-      <label for="password">Password</label><input id="password" type="password" required autocomplete="current-password" />
-      <button class="btn primary" type="submit">Start kiosk</button>
-      <div id="loginError" class="error"></div>
-    </form>
-  </section>
-
-  <section id="kioskView" class="kiosk-wrap hidden">
-    <aside class="k-side">
-      <div class="k-seals">
-        <img src="img/barangay-talisay-seal.png" alt="Barangay Talisay seal" />
-        <img src="img/santa-fe-seal.png" alt="Santa Fe seal" />
-      </div>
-      <div class="k-label">ATTENDANCE KIOSK</div>
-      <div class="k-brgy">BARANGAY TALISAY</div>
-      <div class="k-town">Santa Fe, Cebu</div>
-      <div class="k-stripe" aria-hidden="true"></div>
-      <div class="clock" id="clock">--:--</div>
-      <div class="date" id="date"></div>
-      <div class="k-count">
-        <div class="k-count-label">PRESENT TODAY</div>
-        <div class="k-count-n"><span id="presentN">–</span> <small>of <span id="totalN">–</span> employees</small></div>
-        <div class="k-bar"><div id="presentBar"></div></div>
-      </div>
-      <footer class="kiosk-foot">
-        <span id="info"></span>
-        <span><a href="admin.html">Admin</a> · <button id="logoutBtn">Sign out</button></span>
-      </footer>
-    </aside>
-
-    <main class="k-stage">
-      <div class="cam" id="cam">
-        <video id="video" muted playsinline></video>
-        <canvas id="overlay"></canvas>
-      </div>
-      <div class="greet" id="greet">Hold the QR side of your ID in the box</div>
-      <div class="status" id="status">Starting camera…</div>
-      <div class="k-steps">
-        <div><span>1</span>Show your ID</div>
-        <div><span>2</span>Wait for the beep</div>
-        <div><span>3</span>Check your name</div>
-      </div>
-
-      <div id="result" class="result hidden" aria-live="assertive">
-        <div class="card">
-          <div class="r-photo" id="rPhotoBox"><img id="rPhoto" alt="" class="hidden" /></div>
-          <div class="r-text">
-            <span class="tag" id="rTag">TIME IN</span>
-            <div class="name" id="rName"></div>
-            <div class="time" id="rTime"></div>
-            <div class="r-msg" id="rMsg"></div>
-          </div>
-        </div>
-      </div>
-    </main>
-  </section>
-
-  <script type="module" src="js/kiosk.js?v=31"></script>
-</body>
+<body><p><a href="admin.html">Open the employee list</a></p></body>
 </html>

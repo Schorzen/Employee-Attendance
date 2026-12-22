@@ -53,16 +53,8 @@
     .bhead .seal { width: 8mm; height: 8mm; box-shadow: 0 0 0 .35mm var(--gold); }
     .bhead .t1 { font-size: 7pt; font-weight: 900; letter-spacing: .04em; line-height: 1.05; }
     .bhead .t2 { font-size: 4.6pt; color: var(--gold); letter-spacing: .2em; font-weight: 700; margin-top: .4mm; }
-    .qrwrap { position: relative; width: 30mm; height: 30mm; margin: 2.6mm auto 0; padding: 1.5mm; flex: none; }
-    .qrwrap::before { content: ''; position: absolute; inset: 0; pointer-events: none;
-      background:
-        linear-gradient(var(--gold), var(--gold)) top left / 5mm .7mm, linear-gradient(var(--gold), var(--gold)) top left / .7mm 5mm,
-        linear-gradient(var(--gold), var(--gold)) top right / 5mm .7mm, linear-gradient(var(--gold), var(--gold)) top right / .7mm 5mm,
-        linear-gradient(var(--gold), var(--gold)) bottom left / 5mm .7mm, linear-gradient(var(--gold), var(--gold)) bottom left / .7mm 5mm,
-        linear-gradient(var(--gold), var(--gold)) bottom right / 5mm .7mm, linear-gradient(var(--gold), var(--gold)) bottom right / .7mm 5mm;
-      background-repeat: no-repeat; }
-    .qrwrap svg { width: 100%; height: 100%; display: block; }
-    .scan { text-align: center; font-size: 5.4pt; font-weight: 800; color: var(--green); letter-spacing: .14em; margin-top: 1.2mm; }
+    .bigseal { width: 21mm; height: 21mm; margin: 2.4mm auto 0; flex: none; display: block; }
+    .certify { text-align: center; font-size: 5.4pt; line-height: 1.4; font-weight: 700; color: var(--navy); padding: 1.6mm 4mm 0; }
     .info { margin: 1.6mm 3.5mm 0; border-top: .2mm solid #e4e7ec; padding-top: 1.6mm; display: grid; grid-template-columns: auto 1fr; gap: .5mm 2mm; font-size: 5.4pt; }
     .info dt { color: #667085; font-weight: 600; } .info dd { margin: 0; font-weight: 800; text-align: right; }
     .note { font-size: 4.3pt; line-height: 1.4; color: #475467; text-align: center; padding: 1.4mm 3.5mm 0; }
@@ -92,6 +84,6 @@
       Photos come from each employee's record (Employees → Edit → Take photo). If someone has no photo yet, you can click their photo box to add one just for this print.</small>
   </div>
   <div class="sheet" id="sheet"><div class="msg">Loading…</div></div>
-  <script type="module" src="js/idcards.js?v=9"></script>
+  <script type="module" src="js/idcards.js?v=40"></script>
 </body>
 </html>

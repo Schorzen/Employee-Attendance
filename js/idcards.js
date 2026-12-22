@@ -1,7 +1,5 @@
-import QRCode from 'https://cdn.jsdelivr.net/npm/qrcode@1.5.4/+esm';
 import { sb, getRole, esc } from './supabase.js';
 import { SETTINGS } from './config.js';
-import { QR_PREFIX } from './qr-prefix.js';
 
 const o = SETTINGS.org;
 const sheet = document.getElementById('sheet');
@@ -20,15 +18,14 @@ async function main() {
     return;
   }
   const ids = new URLSearchParams(location.search).get('ids');
-  let q = sb.from('employees').select('id, employee_no, full_name, department, position, qr_token, active, photo').order('full_name');
+  let q = sb.from('employees').select('id, employee_no, full_name, department, position, active, photo').order('full_name');
   q = ids ? q.in('id', ids.split(',')) : q.eq('active', true);
   const { data, error } = await q;
   if (error) { sheet.innerHTML = `<div class="msg">${esc(error.message)}</div>`; return; }
   if (!data.length) { sheet.innerHTML = '<div class="msg">No employees found.</div>'; return; }
   document.getElementById('count').textContent = `ID Cards — ${data.length} employee${data.length > 1 ? 's' : ''}`;
 
-  const cards = await Promise.all(data.map(async (e) => {
-    const qr = await QRCode.toString(QR_PREFIX + e.qr_token, { type: 'svg', margin: 0, errorCorrectionLevel: 'M', color: { dark: '#0A1F3D', light: '#FFFFFF' } });
+  const cards = data.map((e) => {
     return `<div class="pair">
       <div class="card">
         <div class="head">
@@ -56,16 +53,16 @@ async function main() {
           <div><div class="t1">${esc(o.name)}</div><div class="t2">EMPLOYEE ID</div></div>
         </div>
         <div class="stripe"></div>
-        <div class="qrwrap">${qr}</div>
-        <div class="scan">SCAN TO TIME IN / OUT</div>
-        <dl class="info"><dt>Name</dt><dd>${esc(e.full_name)}</dd><dt>Employee No.</dt><dd>${esc(e.employee_no)}</dd></dl>
+        <img class="bigseal" src="${SEAL_BRGY}" alt="" onerror="this.remove()">
+        <div class="certify">This certifies that the person named on this card is an employee of ${esc(o.address.split(',')[0])}.</div>
+        <dl class="info"><dt>Name</dt><dd>${esc(e.full_name)}</dd><dt>Employee No.</dt><dd>${esc(e.employee_no)}</dd>${e.position ? `<dt>Position</dt><dd>${esc(e.position)}</dd>` : ''}</dl>
         <div class="note">This card is the property of ${esc(o.address.split(',')[0])} and is non-transferable.
           If found, please return to the Barangay Hall, ${esc(o.address)}.</div>
         <div class="sign"><img class="sig" src="img/signature.png?v=2" alt="" onerror="this.remove()"><div class="line"></div><div class="who">${esc(o.signatory)}</div><div class="title">${esc(o.signatoryTitle)}</div></div>
         <div class="bfoot">${WAVE(28, '#1F6FB2')}</div>
       </div>
     </div>`;
-  }));
+  });
   sheet.innerHTML = cards.join('');
 
   // local photo for printing only (not uploaded or saved)

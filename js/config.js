@@ -19,15 +19,4 @@ export const SETTINGS = {
     signatory: 'HON. ROGELITO G. CABRERA',
     signatoryTitle: 'Punong Barangay',
   },
-  // How employees clock in at the kiosk: 'qr' = scan ID card, 'face' = face recognition
-  kioskMode: 'qr',
-  timezone: 'Asia/Manila',
-  // Face match strictness: lower = stricter. 0.45–0.55 is typical.
-  matchThreshold: 0.5,
-  // Require a blink before clocking (stops someone holding up a photo).
-  requireBlink: true,
-  // How many face samples to capture when enrolling an employee.
-  enrollSamples: 5,
-  // Seconds the kiosk ignores the same person after a punch.
-  kioskRepeatSeconds: 15,
 };

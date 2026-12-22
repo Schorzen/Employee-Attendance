@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Attendance Admin — Barangay Talisay</title>
+  <title>Employees — Barangay Talisay</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=30" />
+  <link rel="stylesheet" href="css/style.css?v=40" />
 </head>
 <body>
   <div id="keyBanner" class="banner hidden">Supabase key not set. Open <b>js/config.js</b> and paste your publishable key.</div>
@@ -14,7 +14,7 @@
   <section id="loginView" class="login hidden">
     <img src="img/barangay-talisay-seal.png" alt="" class="login-seal" />
     <h1>Admin sign in</h1>
-    <p>Barangay Talisay · Attendance</p>
+    <p>Barangay Talisay · Employees</p>
     <form id="loginForm">
       <label for="email">Email</label><input id="email" type="email" required autocomplete="username" />
       <label for="password">Password</label><input id="password" type="password" required autocomplete="current-password" />
@@ -30,11 +30,8 @@
         <div>BARANGAY<br />TALISAY</div>
       </div>
       <div class="tabs">
-        <button data-tab="today" class="active"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Today</button>
-        <button data-tab="records"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Records</button>
-        <button data-tab="employees"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21v-1a6 6 0 0 1 12 0v1M16 4a4 4 0 0 1 0 8M22 21v-1a6 6 0 0 0-4-5.6"/></svg>Employees</button>
+        <button class="active" id="navEmployees"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21v-1a6 6 0 0 1 12 0v1M16 4a4 4 0 0 1 0 8M22 21v-1a6 6 0 0 0-4-5.6"/></svg>Employees</button>
         <a href="idcards.html" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="12" r="2.5"/><path d="M14 10h4M14 14h4"/></svg>ID Cards</a>
-        <a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M9 7h6M12 17h0"/></svg>Open kiosk</a>
       </div>
       <div class="side-user">
         <span>Signed in as</span>
@@ -44,54 +41,20 @@
     </nav>
 
     <main>
-      <!-- TODAY -->
-      <section id="tab-today">
+      <section id="employeesView">
         <div class="page-head">
-          <div>
-            <div class="eyebrow">TODAY</div>
-            <h1 class="page-title" id="todayTitle">—</h1>
-          </div>
-          <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="todaySearch" placeholder="Search employee" aria-label="Search employee" /></label>
-          <button class="btn primary" id="addEmpTop">+ Add employee</button>
-        </div>
-        <div class="kpis" id="todayFilters">
-          <button class="kpi active" data-f="all"><span class="kpi-l">Active employees</span><span class="kpi-n" id="kAll">–</span></button>
-          <button class="kpi k-in" data-f="present"><span class="kpi-l">Present today</span><span class="kpi-n" id="kPresent">–</span></button>
-          <button class="kpi k-now" data-f="in"><span class="kpi-l">Currently in</span><span class="kpi-n" id="kIn">–</span></button>
-          <button class="kpi k-none" data-f="none"><span class="kpi-l">Not yet in</span><span class="kpi-n" id="kNone">–</span></button>
-        </div>
-        <div class="table-wrap"><table id="todayTable"></table></div>
-        <p class="hint">Updates every 30 seconds. Click a box above to filter the list. <button class="linkbtn" id="refreshToday">Refresh now</button></p>
-      </section>
-
-      <!-- RECORDS -->
-      <section id="tab-records" class="hidden">
-        <div class="page-head"><div><div class="eyebrow">RECORDS</div><h1 class="page-title">Attendance records</h1></div></div>
-        <div class="toolbar">
-          <div><label>From</label><input type="date" id="fFrom" /></div>
-          <div><label>To</label><input type="date" id="fTo" /></div>
-          <div style="min-width:220px"><label>Employee</label><select id="fEmp"><option value="">All employees</option></select></div>
-          <div><label>View</label>
-            <select id="fView"><option value="summary">Daily summary</option><option value="raw">All punches</option></select>
-          </div>
-          <button class="btn primary" id="loadRecords">Show</button>
-          <div class="spacer"></div>
-          <button class="btn" id="addManual">+ Manual entry</button>
-          <button class="btn" id="exportCsv">Export CSV</button>
-        </div>
-        <div class="table-wrap"><table id="recordsTable"></table></div>
-      </section>
-
-      <!-- EMPLOYEES -->
-      <section id="tab-employees" class="hidden">
-        <div class="page-head"><div><div class="eyebrow">EMPLOYEES</div><h1 class="page-title">Employees &amp; ID cards</h1></div></div>
-        <div class="toolbar">
-          <div style="min-width:260px"><label>Search</label><input id="empSearch" placeholder="Name, ID or department" /></div>
-          <div class="spacer"></div>
+          <div><div class="eyebrow">BARANGAY TALISAY</div><h1 class="page-title">Employees</h1></div>
+          <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="empSearch" placeholder="Search employee" aria-label="Search employee" /></label>
           <a class="btn" href="idcards.html" target="_blank">Print all ID cards</a>
           <button class="btn primary" id="addEmp">+ Add employee</button>
         </div>
+        <div class="kpis" id="empFilters">
+          <button class="kpi k-in active" data-f="active"><span class="kpi-l">Active employees</span><span class="kpi-n" id="kActive">–</span></button>
+          <button class="kpi" data-f="inactive"><span class="kpi-l">Inactive</span><span class="kpi-n" id="kInactive">–</span></button>
+          <button class="kpi k-none" data-f="nophoto"><span class="kpi-l">Active, no photo yet</span><span class="kpi-n" id="kNoPhoto">–</span></button>
+        </div>
         <div class="table-wrap"><table id="empTable"></table></div>
+        <p class="hint">Click a box above to filter the list.</p>
       </section>
     </main>
   </div>
@@ -129,39 +92,6 @@
     </form>
   </dialog>
 
-  <!-- Face enrollment -->
-  <dialog id="enrollDialog">
-    <div class="body">
-      <h2>Enroll face — <span id="enrollName"></span></h2>
-      <label class="check"><input type="checkbox" id="consentBox" /> The employee has signed the biometric data consent form.</label>
-      <div class="enroll-cam"><video id="enrollVideo" muted playsinline></video></div>
-      <div class="progress"><div id="enrollBar"></div></div>
-      <div class="hint" id="enrollHint">Good lighting, face the camera, no cap or sunglasses.</div>
-      <div class="foot">
-        <button type="button" class="btn" id="enrollCancel">Close</button>
-        <button type="button" class="btn primary" id="enrollStart" disabled>Capture face</button>
-      </div>
-    </div>
-  </dialog>
-
-  <!-- Manual entry -->
-  <dialog id="manualDialog">
-    <form id="manualForm" method="dialog">
-      <h2>Manual entry</h2>
-      <label>Employee</label><select id="mEmp" required></select>
-      <div class="row">
-        <div><label>Type</label><select id="mType"><option value="in">Time in</option><option value="out">Time out</option></select></div>
-        <div><label>Date &amp; time</label><input type="datetime-local" id="mWhen" required /></div>
-      </div>
-      <label>Reason / note</label><input id="mNote" placeholder="e.g. Camera down, field work" required />
-      <div class="error" id="mError"></div>
-      <div class="foot">
-        <button type="button" class="btn" data-close>Cancel</button>
-        <button type="submit" class="btn primary">Save</button>
-      </div>
-    </form>
-  </dialog>
-
-  <script type="module" src="js/admin.js?v=32"></script>
+  <script type="module" src="js/admin.js?v=40"></script>
 </body>
 </html>
