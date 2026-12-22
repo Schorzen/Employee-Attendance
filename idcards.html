@@ -25,26 +25,26 @@
     .wm { position: absolute; width: 46mm; height: 46mm; left: 4mm; top: 33mm; opacity: .07; pointer-events: none; }
 
     /* ---------- front ---------- */
-    .head { position: relative; flex: none; color: #fff; text-align: center; padding: 2.4mm 2mm 2.2mm;
+    .head { position: relative; flex: none; color: #fff; text-align: center; padding: 2.2mm 2mm 1.7mm;
       background:
         repeating-conic-gradient(from 0deg at 50% 120%, rgba(245,196,81,.10) 0 4deg, transparent 4deg 12deg),
         linear-gradient(165deg, var(--navy) 0%, var(--night) 100%); }
     .head .row { display: flex; align-items: center; justify-content: space-between; gap: 1mm; }
-    .head .seal { width: 11.5mm; height: 11.5mm; flex: none; }
+    .head .seal { width: 13.8mm; height: 13.8mm; flex: none; }
     .gov { font-size: 4.3pt; line-height: 1.4; font-weight: 600; letter-spacing: .02em; opacity: .92; }
     .gov .rp { font-weight: 800; letter-spacing: .06em; }
-    .brgy { font-size: 11.5pt; font-weight: 900; letter-spacing: .05em; margin-top: 1.3mm; line-height: 1; }
+    .brgy { font-size: 11.5pt; font-weight: 900; letter-spacing: .05em; margin-top: 1mm; line-height: 1; }
     .town { font-size: 5pt; font-weight: 600; letter-spacing: .3em; color: var(--gold); margin-top: .7mm; }
 
-    .body { position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; }
-    .photo { position: relative; width: 25mm; height: 25mm; margin-top: 3mm; border-radius: 2mm; background: #f2f5f9;
+    .body { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; }
+    .photo { position: relative; width: 24mm; height: 24mm; flex: none; margin-top: 2.3mm; border-radius: 2mm; background: #f2f5f9;
       box-shadow: 0 0 0 .5mm var(--navy), 0 0 0 1mm var(--gold);
       display: grid; place-items: center; font-size: 5pt; color: #98a2b3; font-weight: 700; letter-spacing: .1em; cursor: pointer; overflow: hidden; }
     .photo:not(.empty) { background: var(--navy); }
     .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .name, .pos, .dept { position: relative; }
     .foot .wave { height: 15mm !important; }
-    .name { text-align: center; font-weight: 900; font-size: 9.8pt; line-height: 1.08; padding: 0 2.5mm; margin-top: 2.8mm; text-transform: uppercase; letter-spacing: .01em; }
+    .name { text-align: center; font-weight: 900; font-size: 9.8pt; line-height: 1.08; padding: 0 2.5mm; margin-top: 2.2mm; text-transform: uppercase; letter-spacing: .01em; }
     .pos { margin-top: 1.2mm; font-size: 5.6pt; font-weight: 800; color: #fff; background: var(--green); padding: .7mm 2.6mm; border-radius: 5mm; letter-spacing: .08em; text-transform: uppercase; max-width: 46mm; text-align: center; }
     .dept { text-align: center; font-size: 5.4pt; color: #475467; font-weight: 600; margin-top: .9mm; padding: 0 3mm; }
     .foot { position: relative; height: 13.5mm; flex: none; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 1.8mm; }
@@ -53,10 +53,10 @@
 
     /* ---------- back ---------- */
     .bhead { flex: none; display: flex; align-items: center; gap: 1.8mm; padding: 2mm 2.6mm; color: #fff; background: linear-gradient(165deg, var(--navy), var(--night)); }
-    .bhead .seal { width: 8mm; height: 8mm; box-shadow: 0 0 0 .35mm var(--gold); }
+    .bhead .seal { width: 9.2mm; height: 9.2mm; box-shadow: 0 0 0 .35mm var(--gold); }
     .bhead .t1 { font-size: 7pt; font-weight: 900; letter-spacing: .04em; line-height: 1.05; }
     .bhead .t2 { font-size: 4.6pt; color: var(--gold); letter-spacing: .2em; font-weight: 700; margin-top: .4mm; }
-    .bigseal { width: 21mm; height: 21mm; margin: 2.4mm auto 0; flex: none; display: block; }
+    .bigseal { width: 21mm; height: 21mm; margin: 1.7mm auto 0; flex: none; display: block; }
     .certify { text-align: center; font-size: 5.4pt; line-height: 1.4; font-weight: 700; color: var(--navy); padding: 1.6mm 4mm 0; }
     .info { margin: 1.6mm 3.5mm 0; border-top: .2mm solid #e4e7ec; padding-top: 1.6mm; display: grid; grid-template-columns: auto 1fr; gap: .5mm 2mm; font-size: 5.4pt; }
     .info dt { color: #667085; font-weight: 600; } .info dd { margin: 0; font-weight: 800; text-align: right; }
@@ -71,12 +71,13 @@
     /* ---------- PVC export: square corners, 2 mm extra background on every side ---------- */
     .export-root { font-family: Montserrat, sans-serif; color: var(--navy); line-height: normal; }
     .card.export { width: 58.4mm; height: 90.4mm; border-radius: 0; outline: 0; box-shadow: none; }
-    .export .head { padding: 4.4mm 4mm 2.2mm; }
+    .export .head { padding: 4.2mm 4mm 1.7mm; }
     .export .bhead { padding: 4mm 4.6mm 2mm; }
     .export .foot { height: 15.5mm; padding-bottom: 3.8mm; } .export .foot .wave { height: 17.2mm !important; }
     .export .bfoot { height: 9mm; } .export .bfoot .wave { height: 9mm !important; }
     .export .wm { left: 6mm; }
-    .export .name, .export .note, .export .certify { padding-left: 6mm; padding-right: 6mm; }
+    .export .name { padding-left: 4.5mm; padding-right: 4.5mm; }
+    .export .note, .export .certify { padding-left: 6mm; padding-right: 6mm; }
     .export .info { margin-left: 5.5mm; margin-right: 5.5mm; } .export .sign { margin-left: 7mm; margin-right: 7mm; }
     .export .photo.empty span { visibility: hidden; }
 
