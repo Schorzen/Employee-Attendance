@@ -1,6 +1,6 @@
 import { sb, getRole, esc } from './supabase.js';
 import { SETTINGS } from './config.js';
-import { cardToPng, makeZip, saveFile } from './cardexport.js';
+import { cardToPng, makeZip, saveFile } from './cardexport.js?v=51';
 
 const o = SETTINGS.org;
 const sheet = document.getElementById('sheet');

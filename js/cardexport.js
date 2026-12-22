@@ -38,7 +38,7 @@ export async function cardToPng(card) {
   wrap.className = 'export-root';
   wrap.append(style, node);
   const xhtml = new XMLSerializer().serializeToString(wrap);
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${PX_W}" height="${PX_H}" viewBox="0 0 ${CSS_W} ${CSS_H}"><foreignObject x="0" y="0" width="${CSS_W + 1}" height="${CSS_H + 1}">${xhtml}</foreignObject></svg>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${PX_W}" height="${PX_H}" viewBox="0.6 0.6 ${CSS_W} ${CSS_H}"><foreignObject x="0" y="0" width="${CSS_W + 4}" height="${CSS_H + 4}">${xhtml}</foreignObject></svg>`;
   const image = new Image();
   image.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
   await image.decode();
