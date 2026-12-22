@@ -8,6 +8,9 @@ A private list of Barangay Talisay's active employees, with printable ID cards. 
 
 This app no longer records attendance. The time in/out scanner, face recognition and attendance records pages were removed. The last version that had them is in the Git history (commit `d63b4c9`).
 
+## Printing on PVC cards (Epson L8050)
+ID Cards → **Download all for PVC (ZIP)**, or **Download front / back** under one card. Images are 58 × 90 mm at 600 DPI: a 54 × 86 mm card plus 2 mm of extra background per side. In Epson Photo+, use the Disc/ID Card Tray and PVC ID Card (Borderless). Use inkjet-coated PVC cards.
+
 ## Setup
 1. Supabase → **SQL Editor**: run `supabase/schema.sql`, then `002`, `003`, `004` and `005` in order. The attendance tables and functions they create are no longer used by the app.
 2. Supabase → **Authentication → Users**: create the admin account, then give it the admin role:

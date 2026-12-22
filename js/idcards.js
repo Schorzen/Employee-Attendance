@@ -1,5 +1,6 @@
 import { sb, getRole, esc } from './supabase.js';
 import { SETTINGS } from './config.js';
+import { cardToPng, makeZip, saveFile } from './cardexport.js';
 
 const o = SETTINGS.org;
 const sheet = document.getElementById('sheet');
@@ -26,7 +27,7 @@ async function main() {
   document.getElementById('count').textContent = `ID Cards — ${data.length} employee${data.length > 1 ? 's' : ''}`;
 
   const cards = data.map((e) => {
-    return `<div class="pair">
+    return `<div class="item" data-id="${esc(e.id)}"><div class="pair">
       <div class="card">
         <div class="head">
           <div class="row">
@@ -61,6 +62,8 @@ async function main() {
         <div class="sign"><img class="sig" src="img/signature.png?v=2" alt="" onerror="this.remove()"><div class="line"></div><div class="who">${esc(o.signatory)}</div><div class="title">${esc(o.signatoryTitle)}</div></div>
         <div class="bfoot">${WAVE(28, '#1F6FB2')}</div>
       </div>
+      </div>
+      <div class="dl"><button data-side="front">Download front</button><button data-side="back">Download back</button></div>
     </div>`;
   });
   sheet.innerHTML = cards.join('');
@@ -73,5 +76,50 @@ async function main() {
     r.onload = () => { box.classList.remove('empty'); box.querySelector('span').innerHTML = `<img src="${r.result}" alt="">`; };
     r.readAsDataURL(f);
   }));
+
+  // ---------- PVC download ----------
+  const byId = new Map(data.map((e) => [String(e.id), e]));
+  const status = document.getElementById('status'), dlAll = document.getElementById('dlAll');
+  const fileName = (e, side) => `${e.employee_no}_${e.full_name}`.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^A-Za-z0-9-]+/g, '_').replace(/^_+|_+$/g, '') + `_${side}.png`;
+  const png = (item, side) => cardToPng(item.querySelectorAll('.card')[side === 'front' ? 0 : 1]);
+  const noPhoto = (item) => !!item.querySelector('.photo.empty');
+
+  async function run(job) {
+    const buttons = document.querySelectorAll('#dlAll, .dl button');
+    buttons.forEach((b) => (b.disabled = true));
+    try { await job(); } catch (err) {
+      console.error(err); status.textContent = '⚠ Download failed: ' + (err.message || 'please try again in Chrome or Edge.');
+    }
+    buttons.forEach((b) => (b.disabled = false));
+  }
+
+  sheet.addEventListener('click', (ev) => {
+    const side = ev.target.dataset.side; if (!side) return;
+    const item = ev.target.closest('.item'), e = byId.get(item.dataset.id);
+    if (side === 'front' && noPhoto(item) && !confirm(`${e.full_name} has no photo yet. Download anyway?`)) return;
+    run(async () => {
+      status.textContent = 'Preparing image…';
+      const name = fileName(e, side);
+      saveFile(new Blob([await png(item, side)], { type: 'image/png' }), name);
+      status.textContent = `Downloaded ${name}`;
+    });
+  });
+
+  dlAll.addEventListener('click', () => {
+    const items = [...sheet.querySelectorAll('.item')], missing = items.filter(noPhoto).length;
+    if (missing && !confirm(`${missing} of ${items.length} cards have no photo yet. Download anyway?`)) return;
+    run(async () => {
+      const files = [];
+      for (const [i, item] of items.entries()) {
+        status.textContent = `Preparing card ${i + 1} of ${items.length}…`;
+        const e = byId.get(item.dataset.id);
+        for (const side of ['front', 'back']) files.push({ name: `${side}/${fileName(e, side)}`, data: await png(item, side) });
+      }
+      saveFile(makeZip(files), 'Barangay_Talisay_ID_cards.zip');
+      status.textContent = `Downloaded ${items.length} card${items.length > 1 ? 's' : ''} (front and back).`;
+    });
+  });
+  dlAll.disabled = false;
 }
 main();

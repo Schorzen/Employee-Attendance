@@ -4,9 +4,9 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Employee ID Cards — Barangay Talisay</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
-  <style>
+  <style id="cardCss">
+    @font-face { font-family: Montserrat; font-weight: 100 900; src: url(fonts/montserrat-latin-ext-wght-normal.woff2) format('woff2'); unicode-range: U+0100-02BA, U+1E00-1E9F, U+1EF2-1EFF, U+2C60-2C7F; }
+    @font-face { font-family: Montserrat; font-weight: 100 900; src: url(fonts/montserrat-latin-wght-normal.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122; }
     :root { --navy:#1F3A5F; --night:#0A1F3D; --green:#0E7C66; --gold:#F5C451; --blue:#1A4FD8; --red:#E0322B; --sea:#1F6FB2; }
     * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     body { margin: 0; font-family: Montserrat, system-ui, sans-serif; background: #e9edf2; color: var(--navy); }
@@ -65,11 +65,27 @@
     .sign .title { font-size: 4.8pt; color: #475467; font-weight: 600; }
     .bfoot { position: relative; height: 7mm; flex: none; }
 
+    /* ---------- PVC export: square corners, 2 mm extra background on every side ---------- */
+    .export-root { font-family: Montserrat, sans-serif; color: var(--navy); line-height: normal; }
+    .card.export { width: 58mm; height: 90mm; border-radius: 0; outline: 0; box-shadow: none; }
+    .export .head { padding: 4.4mm 4mm 2.2mm; }
+    .export .bhead { padding: 4mm 4.6mm 2mm; }
+    .export .foot { height: 15.5mm; padding-bottom: 3.8mm; } .export .foot .wave { height: 15.5mm !important; }
+    .export .bfoot { height: 9mm; } .export .bfoot .wave { height: 9mm !important; }
+    .export .wm { left: 6mm; }
+    .export .name, .export .note, .export .certify { padding-left: 6mm; padding-right: 6mm; }
+    .export .info { margin-left: 5.5mm; margin-right: 5.5mm; } .export .sign { margin-left: 7mm; margin-right: 7mm; }
+    .export .photo.empty span { visibility: hidden; }
+
+    .item { break-inside: avoid; page-break-inside: avoid; }
+    .dl { display: flex; gap: 8px; justify-content: center; margin-top: 4mm; }
+    .bar .light, .dl button { font: inherit; font-size: 13px; font-weight: 700; border: 1px solid #cbd5e1; border-radius: 8px; padding: 9px 14px; background: #fff; color: var(--navy); cursor: pointer; }
+    button:disabled { opacity: .5; cursor: wait !important; }
     .msg { padding: 40px; text-align: center; color: #475467; }
     @page { margin: 8mm; }
     @media print {
       body { background: #fff; }
-      .bar { display: none; }
+      .bar, .dl { display: none; }
       .sheet { padding: 0; gap: 5mm; justify-content: flex-start; }
       .card { box-shadow: none; }
       .photo.empty span { visibility: hidden; }
@@ -79,11 +95,14 @@
 <body>
   <div class="bar">
     <b id="count">ID Cards</b>
-    <button onclick="window.print()">Print</button>
-    <small>Each employee has a <b>front</b> (left) and <b>back</b> (right). Print at <b>100% / Actual size</b>, cut along the dashed lines, put front and back together, then laminate.
-      Photos come from each employee's record (Employees → Edit → Take photo). If someone has no photo yet, you can click their photo box to add one just for this print.</small>
+    <button id="dlAll" disabled>Download all for PVC (ZIP)</button>
+    <button class="light" onclick="window.print()">Print on paper</button>
+    <small id="status" aria-live="polite"></small>
+    <small><b>PVC cards (Epson L8050):</b> download the images, add them in Epson Photo+, and choose <b>Disc/ID Card Tray</b> and <b>PVC ID Card (Borderless)</b>. Print the fronts, let them dry, flip the cards, then print the backs. The images have 2 mm of extra background on each side.<br>
+      <b>Paper:</b> print at <b>100% / Actual size</b>, cut along the dashed lines, put front and back together, then laminate.<br>
+      No photo yet? Add it in Employees → Edit → Take photo, or click the photo box to use one just this time.</small>
   </div>
   <div class="sheet" id="sheet"><div class="msg">Loading…</div></div>
-  <script type="module" src="js/idcards.js?v=40"></script>
+  <script type="module" src="js/idcards.js?v=50"></script>
 </body>
 </html>
