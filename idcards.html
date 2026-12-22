@@ -16,69 +16,46 @@
     .bar small { color: #667085; width: 100%; }
     .sheet { padding: 20px; display: flex; flex-wrap: wrap; gap: 8mm; justify-content: center; }
     .pair { display: flex; gap: 2mm; break-inside: avoid; page-break-inside: avoid; }
-    .card { width: 54mm; height: 85.6mm; background: #fff; position: relative; overflow: hidden; border-radius: 3mm; outline: .2mm dashed #9aa4b2; outline-offset: .6mm; display: flex; flex-direction: column; box-shadow: 0 2px 10px rgba(10,31,61,.12); }
+    .card { width: 54mm; height: 86mm; background: #fff; position: relative; overflow: hidden; border-radius: 3mm; outline: .2mm dashed #9aa4b2; outline-offset: .6mm; display: flex; flex-direction: column; box-shadow: 0 2px 10px rgba(10,31,61,.12); }
 
-    /* shared pieces */
-    .stripe { height: 1.2mm; flex: none; background: linear-gradient(90deg, var(--blue) 0 33.3%, var(--red) 33.3% 66.6%, var(--gold) 66.6%); }
-    .seal { background: #fff; border-radius: 50%; box-shadow: 0 0 0 .45mm var(--gold); object-fit: contain; }
-    .wave { position: absolute; left: 0; bottom: 0; width: 100%; display: block; pointer-events: none; }
-    .wm { position: absolute; width: 46mm; height: 46mm; left: 4mm; top: 33mm; opacity: .07; pointer-events: none; }
+    .in { position: absolute; left: 0; top: 0; width: 54mm; height: 86mm; }
+    .bg { position: absolute; left: -2.2mm; top: -2.2mm; width: 58.4mm; height: 90.4mm; display: block; }
+    .seal { border-radius: 50%; background: #fff; display: block; }
 
-    /* ---------- front ---------- */
-    .head { position: relative; flex: none; color: #fff; text-align: center; padding: 2.2mm 2mm 1.7mm;
-      background:
-        repeating-conic-gradient(from 0deg at 50% 120%, rgba(245,196,81,.10) 0 4deg, transparent 4deg 12deg),
-        linear-gradient(165deg, var(--navy) 0%, var(--night) 100%); }
-    .head .row { display: flex; align-items: center; justify-content: space-between; gap: 1mm; }
-    .head .seal { width: 13.8mm; height: 13.8mm; flex: none; }
-    .gov { font-size: 4.3pt; line-height: 1.4; font-weight: 600; letter-spacing: .02em; opacity: .92; }
-    .gov .rp { font-weight: 800; letter-spacing: .06em; }
-    .brgy { font-size: 11.5pt; font-weight: 900; letter-spacing: .05em; margin-top: 1mm; line-height: 1; }
-    .town { font-size: 5pt; font-weight: 600; letter-spacing: .3em; color: var(--gold); margin-top: .7mm; }
-
-    .body { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; }
-    .photo { position: relative; width: 24mm; height: 24mm; flex: none; margin-top: 2.3mm; border-radius: 2mm; background: #f2f5f9;
-      box-shadow: 0 0 0 .5mm var(--navy), 0 0 0 1mm var(--gold);
-      display: grid; place-items: center; font-size: 5pt; color: #98a2b3; font-weight: 700; letter-spacing: .1em; cursor: pointer; overflow: hidden; }
-    .photo:not(.empty) { background: var(--navy); }
+    /* ---------- front: coastal sunrise ---------- */
+    .hd { position: absolute; left: 0; right: 0; top: 2.6mm; padding: 0 2.8mm; display: flex; align-items: center; justify-content: space-between; text-align: center; color: var(--night); }
+    .hd .seal { width: 11.5mm; height: 11.5mm; box-shadow: 0 0 0 .4mm #fff; }
+    .hd .b1 { font-size: 8.4pt; font-weight: 900; line-height: 1.02; letter-spacing: .03em; }
+    .hd .g { font-size: 4.1pt; font-weight: 700; line-height: 1.35; margin-top: .7mm; }
+    .photo { position: absolute; left: 12.5mm; top: 18.5mm; width: 29mm; height: 29mm; border-radius: 50%; border: 1.1mm solid #fff; background: #fff; box-shadow: 0 .6mm 2mm rgba(10,31,61,.35);
+      display: grid; place-items: center; overflow: hidden; font-size: 5pt; font-weight: 700; letter-spacing: .1em; color: #667085; }
+    .photo.empty { background: #eef2f6; cursor: pointer; }
     .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .name, .pos, .dept { position: relative; }
-    .foot .wave { height: 15mm !important; }
-    .name { text-align: center; font-weight: 900; font-size: 9.8pt; line-height: 1.08; padding: 0 2.5mm; margin-top: 2.2mm; text-transform: uppercase; letter-spacing: .01em; }
-    .pos { margin-top: 1.2mm; font-size: 5.6pt; font-weight: 800; color: #fff; background: var(--green); padding: .7mm 2.6mm; border-radius: 5mm; letter-spacing: .08em; text-transform: uppercase; max-width: 46mm; text-align: center; }
-    .dept { text-align: center; font-size: 5.4pt; color: #475467; font-weight: 600; margin-top: .9mm; padding: 0 3mm; }
-    .foot { position: relative; height: 13.5mm; flex: none; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 1.8mm; }
-    .foot .lbl { font-size: 4.6pt; letter-spacing: .3em; font-weight: 700; opacity: .85; position: relative; }
-    .foot .no { font-size: 9pt; font-weight: 900; color: var(--gold); letter-spacing: .08em; position: relative; line-height: 1.1; }
+    .tx { position: absolute; left: 3.5mm; right: 3.5mm; top: 52.8mm; height: 21.6mm; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: #fff; }
+    .name { font-size: 11pt; font-weight: 900; line-height: 1.05; text-transform: uppercase; text-wrap: balance; max-width: 100%; overflow-wrap: anywhere; }
+    .pos { margin-top: 1.7mm; background: var(--gold); color: var(--night); font-size: 8pt; font-weight: 900; line-height: 1.22; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; padding: 1mm 4mm; border-radius: 5mm; }
+    .dept { margin-top: 1.2mm; font-size: 5.6pt; font-weight: 600; line-height: 1.2; white-space: nowrap; }
+    .no { position: absolute; left: 0; right: 0; bottom: 3mm; text-align: center; color: #fff; font-size: 4.6pt; font-weight: 700; letter-spacing: .24em; line-height: 1.22; }
+    .no b { display: block; margin-top: .4mm; font-size: 9pt; font-weight: 900; letter-spacing: .07em; color: var(--gold); }
 
     /* ---------- back ---------- */
-    .bhead { flex: none; display: flex; align-items: center; gap: 1.8mm; padding: 2mm 2.6mm; color: #fff; background: linear-gradient(165deg, var(--navy), var(--night)); }
-    .bhead .seal { width: 9.2mm; height: 9.2mm; box-shadow: 0 0 0 .35mm var(--gold); }
-    .bhead .t1 { font-size: 7pt; font-weight: 900; letter-spacing: .04em; line-height: 1.05; }
-    .bhead .t2 { font-size: 4.6pt; color: var(--gold); letter-spacing: .2em; font-weight: 700; margin-top: .4mm; }
-    .bigseal { width: 21mm; height: 21mm; margin: 1.7mm auto 0; flex: none; display: block; }
-    .certify { text-align: center; font-size: 5.4pt; line-height: 1.4; font-weight: 700; color: var(--navy); padding: 1.6mm 4mm 0; }
-    .info { margin: 1.6mm 3.5mm 0; border-top: .2mm solid #e4e7ec; padding-top: 1.6mm; display: grid; grid-template-columns: auto 1fr; gap: .5mm 2mm; font-size: 5.4pt; }
-    .info dt { color: #667085; font-weight: 600; } .info dd { margin: 0; font-weight: 800; text-align: right; }
-    .note { font-size: 4.3pt; line-height: 1.4; color: #475467; text-align: center; padding: 1.4mm 3.5mm 0; }
-    .sign { margin: auto 5mm .5mm; padding-top: 7mm; text-align: center; position: relative; }
-    .sign .sig { position: absolute; left: 50%; bottom: 3mm; height: 9.5mm; transform: translateX(-50%); pointer-events: none; }
-    .sign .line { border-top: .25mm solid var(--navy); margin-bottom: .7mm; }
-    .sign .who { font-size: 5.8pt; font-weight: 900; }
-    .sign .title { font-size: 4.8pt; color: #475467; font-weight: 600; }
-    .bfoot { position: relative; height: 7mm; flex: none; }
+    .bs { position: absolute; left: 18.75mm; top: 3mm; width: 16.5mm; height: 16.5mm; box-shadow: 0 0 0 .7mm #fff, 0 .6mm 2mm rgba(10,31,61,.35); }
+    .bt { position: absolute; left: 5mm; right: 5mm; top: 23.4mm; height: 39.5mm; text-align: center; }
+    .t1 { font-size: 9.6pt; font-weight: 900; letter-spacing: .03em; line-height: 1; }
+    .t2 { font-size: 5.4pt; font-weight: 700; line-height: 1.22; color: var(--sea); margin-top: .8mm; }
+    .certify { font-size: 5.4pt; font-weight: 600; line-height: 1.4; margin: 2mm -1.5mm 0; }
+    .info { margin: 2mm 0 0; padding: 1.5mm 0; border: solid var(--gold); border-width: .35mm 0; display: grid; grid-template-columns: auto 1fr; gap: .9mm 3mm; font-size: 5.8pt; line-height: 1.2; }
+    .info dt { color: #475467; font-weight: 600; text-align: left; } .info dd { margin: 0; font-weight: 800; text-align: right; text-wrap: balance; }
+    .note { font-size: 4.6pt; line-height: 1.4; font-weight: 500; color: #475467; margin: 1.6mm -1mm 0; }
+    .sign { position: absolute; left: 8mm; right: 8mm; bottom: 8.6mm; text-align: center; line-height: 1.3; }
+    .sign .sig { height: 10mm; display: block; margin: 0 auto -2.6mm; }
+    .sign .line { border-top: .3mm solid var(--navy); margin-bottom: .7mm; }
+    .sign .who { font-size: 6.2pt; font-weight: 900; } .sign .title { font-size: 5pt; font-weight: 600; color: #475467; }
 
     /* ---------- PVC export: square corners, 2 mm extra background on every side ---------- */
     .export-root { font-family: Montserrat, sans-serif; color: var(--navy); line-height: normal; }
     .card.export { width: 58.4mm; height: 90.4mm; border-radius: 0; outline: 0; box-shadow: none; }
-    .export .head { padding: 4.2mm 4mm 1.7mm; }
-    .export .bhead { padding: 4mm 4.6mm 2mm; }
-    .export .foot { height: 15.5mm; padding-bottom: 3.8mm; } .export .foot .wave { height: 17.2mm !important; }
-    .export .bfoot { height: 9mm; } .export .bfoot .wave { height: 9mm !important; }
-    .export .wm { left: 6mm; }
-    .export .name { padding-left: 4.5mm; padding-right: 4.5mm; }
-    .export .note, .export .certify { padding-left: 6mm; padding-right: 6mm; }
-    .export .info { margin-left: 5.5mm; margin-right: 5.5mm; } .export .sign { margin-left: 7mm; margin-right: 7mm; }
+    .export .in { left: 2.2mm; top: 2.2mm; }
     .export .photo.empty span { visibility: hidden; }
 
     .item { break-inside: avoid; page-break-inside: avoid; }
@@ -107,6 +84,6 @@
       No photo yet? Add it in Employees → Edit → Take photo, or click the photo box to use one just this time.</small>
   </div>
   <div class="sheet" id="sheet"><div class="msg">Loading…</div></div>
-  <script type="module" src="js/idcards.js?v=51"></script>
+  <script type="module" src="js/idcards.js?v=70"></script>
 </body>
 </html>
