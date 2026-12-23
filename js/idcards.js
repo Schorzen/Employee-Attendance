@@ -41,7 +41,11 @@ function fitCard(item) {
   tx.querySelectorAll('.pos, .dept').forEach((el) => shrink(el, () => el.offsetWidth > tx.clientWidth, 5));
   const name = tx.querySelector('.name');
   const used = () => [...tx.children].reduce((h, el) => h + el.offsetHeight + parseFloat(getComputedStyle(el).marginTop), 0);
-  shrink(name, () => used() > tx.clientHeight || name.scrollWidth > name.clientWidth + 1, 7);
+  const tooBig = () => used() > tx.clientHeight || name.scrollWidth > name.clientWidth + 1;
+  // name on one line; only a very long name (smaller than 7pt) goes to two lines
+  name.style.whiteSpace = 'nowrap';
+  shrink(name, tooBig, 7 * 96 / 72);
+  if (tooBig()) { name.style.whiteSpace = ''; name.style.fontSize = ''; shrink(name, tooBig, 7); }
   const bt = item.querySelector('.bt'), info = item.querySelector('.info');
   shrink(info, () => bt.scrollHeight > bt.clientHeight + 1, 5);
 }
